@@ -1,0 +1,1246 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+:root {
+    /* SkillSync — Obsidian & Lime Design System
+       Visual-only token layer. Existing component selectors are preserved. */
+
+    /* Core Palette */
+    --primary: #CCFF00;
+    --primary-hover: #B8E600;
+    --primary-light: rgba(204, 255, 0, 0.10);
+    --primary-outline: rgba(204, 255, 0, 0.35);
+
+    --secondary: #10B981;
+
+    --bg: #000000;
+    --surface: #0C0C0C;
+
+    --text-main: #EBEBEB;
+    --text-secondary: rgba(235, 235, 235, 0.60);
+    --text-muted: rgba(235, 235, 235, 0.30);
+
+    --border: rgba(255, 255, 255, 0.10);
+    --border-hover: rgba(255, 255, 255, 0.18);
+
+    --success: #10B981;
+    --success-bg: rgba(16, 185, 129, 0.12);
+    --warning: #F59E0B;
+    --warning-bg: rgba(245, 158, 11, 0.12);
+    --error: #EF4444;
+    --error-bg: rgba(239, 68, 68, 0.12);
+
+    /* Geometry — existing names retained */
+    --radius-sm: 12px;
+    --radius-md: 20px;
+    --radius-lg: 32px;
+    --radius-pill: 9999px;
+    --radius-shell: 2.5rem;
+
+    /* Glass */
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-bg-hover: rgba(255, 255, 255, 0.05);
+    --glass-border: 1px solid rgba(255, 255, 255, 0.10);
+    --glass-blur: 16px;
+
+    /* Shadows / Glow */
+    --shadow-sm: 0 4px 18px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.50);
+    --lime-glow: 0 0 30px rgba(204, 255, 0, 0.30);
+
+    /* Spacing — existing names retained */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-12: 48px;
+    --space-16: 64px;
+
+    /* Layout — expanded, but existing .container remains compatible */
+    --container-max: 1600px;
+
+    /* Motion */
+    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Base Reset & Typography */
+* { 
+    box-sizing: border-box; 
+    margin: 0;
+    padding: 0;
+}
+
+body { 
+    font-family: 'Space Grotesk', sans-serif;
+    background-color: var(--bg); 
+    color: var(--text-main);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-main);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    margin-bottom: var(--space-4);
+}
+
+h1 { font-size: 2.25rem; font-weight: 700; letter-spacing: -0.025em; }
+h2 { font-size: 1.875rem; letter-spacing: -0.025em; }
+h3 { font-size: 1.25rem; }
+h4 { font-size: 1rem; }
+p { margin-bottom: var(--space-4); color: var(--text-secondary); }
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+a:hover { color: var(--primary-hover); }
+
+/* Layout & Container */
+.container {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: var(--space-8) var(--space-6);
+}
+
+/* Navigation */
+nav {
+    background: rgba(12, 12, 12, 0.78);
+    padding: 0 var(--space-6);
+    height: 70px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.logo { 
+    font-size: 1.5rem; 
+    font-weight: 700; 
+    color: var(--primary); 
+    text-decoration: none; 
+    letter-spacing: -0.04em;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+}
+
+.nav-links a { 
+    color: var(--text-secondary); 
+    text-decoration: none; 
+    font-weight: 500; 
+    font-size: 0.95rem;
+    padding: var(--space-2) 0;
+    position: relative;
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover { 
+    color: var(--text-main); 
+}
+
+.nav-links a.active {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.nav-links a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -23px; /* Align with navbar bottom */
+    left: 0;
+    right: 0;
+    height: 3px;
+    background-color: var(--primary);
+    border-radius: 3px 3px 0 0;
+}
+
+/* Mobile Nav Toggle */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-main);
+    padding: var(--space-2);
+}
+.menu-toggle svg { width: 24px; height: 24px; }
+
+/* Cards */
+.card {
+    background: var(--glass-bg);
+    padding: var(--space-6);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: var(--space-6);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition: box-shadow var(--transition), border-color var(--transition), transform var(--transition);
+}
+.card:hover { box-shadow: var(--shadow-md); border-color: rgba(204, 255, 0, 0.40); }
+.card.no-hover:hover { box-shadow: var(--shadow-sm); border-color: var(--border); }
+
+.card-header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: var(--space-4);
+    margin-bottom: var(--space-4);
+}
+
+/* Buttons */
+.btn { 
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    background: var(--primary);
+    color: #000000;
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill); 
+    cursor: pointer; 
+    text-decoration: none; 
+    font-size: 0.95rem; 
+    font-weight: 500;
+    transition: all var(--transition-fast);
+    line-height: 1;
+    box-shadow: 0 0 20px rgba(204, 255, 0, 0.16);
+}
+
+.btn:hover { 
+    background: var(--primary-hover);
+    transform: translateY(-1px) scale(1.02);
+    box-shadow: var(--lime-glow);
+    color: #000000;
+}
+.btn:active { transform: translateY(0); }
+
+.btn:disabled {
+    background: var(--border);
+    color: var(--text-muted);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.btn-outline { 
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-hover);
+    color: var(--text-main);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px); 
+}
+.btn-outline:hover {
+    border-color: rgba(204, 255, 0, 0.40);
+    color: var(--primary);
+    background: rgba(204, 255, 0, 0.08);
+}
+
+.btn-danger {
+    background: var(--error);
+}
+.btn-danger:hover {
+    background: #B91C1C;
+}
+
+.btn-success {
+    background: var(--success);
+}
+.btn-success:hover {
+    background: #047857;
+}
+
+/* Forms & Inputs */
+.form-group { 
+    margin-bottom: var(--space-4); 
+}
+
+label { 
+    display: block; 
+    margin-bottom: var(--space-2); 
+    font-weight: 500; 
+    font-size: 0.9rem;
+    color: var(--text-main);
+}
+
+.form-control { 
+    width: 100%; 
+    padding: var(--space-3) var(--space-4); 
+    border: 1px solid var(--border); 
+    border-radius: var(--radius-sm); 
+    font-size: 1rem;
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.03);
+    transition: all var(--transition);
+    font-family: inherit;
+    border-radius: var(--radius-md);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+.form-control::placeholder { color: var(--text-muted); }
+
+.form-control:hover { border-color: var(--border-hover); }
+.form-control:focus { 
+    outline: none; 
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(204, 255, 0, 0.10), 0 0 24px rgba(204, 255, 0, 0.10); 
+}
+
+textarea.form-control { resize: vertical; min-height: 100px; }
+select.form-control { appearance: none; background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e"); background-position: right 0.5rem center; background-repeat: no-repeat; background-size: 1.5em 1.5em; padding-right: 2.5rem; }
+
+/* Alerts / States */
+.alert { 
+    padding: var(--space-3) var(--space-4); 
+    border-radius: var(--radius-sm); 
+    margin-bottom: var(--space-4); 
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+.alert-error { background: var(--error-bg); color: var(--error); border: 1px solid #FECACA; }
+.alert-success { background: var(--success-bg); color: var(--success); border: 1px solid #A7F3D0; }
+
+.empty-state {
+    text-align: center;
+    padding: var(--space-12) var(--space-6);
+    background: var(--surface);
+    border: 1px dashed var(--border-hover);
+    border-radius: var(--radius-md);
+    color: var(--text-muted);
+}
+.empty-state svg {
+    width: 48px;
+    height: 48px;
+    color: var(--border-hover);
+    margin-bottom: var(--space-4);
+}
+.empty-state h3 {
+    color: var(--text-main);
+    margin-bottom: var(--space-2);
+}
+
+/* Utilities */
+.flex { display: flex; gap: var(--space-4); }
+.flex-wrap { flex-wrap: wrap; }
+.space-between { display: flex; justify-content: space-between; align-items: center; }
+.align-center { display: flex; align-items: center; }
+.flex-col { display: flex; flex-direction: column; }
+.gap-2 { gap: var(--space-2); }
+.gap-4 { gap: var(--space-4); }
+.gap-6 { gap: var(--space-6); }
+.w-full { width: 100%; }
+.mt-2 { margin-top: var(--space-2); }
+.mt-4 { margin-top: var(--space-4); }
+.mt-6 { margin-top: var(--space-6); }
+.mb-2 { margin-bottom: var(--space-2); }
+.mb-4 { margin-bottom: var(--space-4); }
+.mb-6 { margin-bottom: var(--space-6); }
+.text-center { text-align: center; }
+.text-muted { color: var(--text-muted) !important; }
+.text-sm { font-size: 0.875rem; }
+
+/* Badges / Skill Tags */
+.badge { 
+    display: inline-flex;
+    align-items: center;
+    background: var(--bg); 
+    color: var(--text-secondary);
+    padding: 2px 10px; 
+    border-radius: var(--radius-pill); 
+    font-size: 0.75rem; 
+    font-weight: 500;
+    border: 1px solid var(--border);
+    white-space: nowrap;
+}
+.badge-primary { background: var(--primary-light); color: var(--primary); border-color: var(--primary-outline); }
+.badge-success { background: var(--success-bg); color: var(--success); border-color: #A7F3D0; }
+.badge-warning { background: var(--warning-bg); color: var(--warning); border-color: #FDE68A; }
+
+.skill-tag {
+    display: inline-flex;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border-hover);
+    color: var(--text-main);
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-right: var(--space-2);
+    margin-bottom: var(--space-2);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Page Headers */
+.page-header {
+    margin-bottom: var(--space-8);
+}
+.page-header h2 { margin-bottom: var(--space-2); }
+.page-header p { font-size: 1.1rem; }
+
+/* Specific Components */
+.search-box {
+    display: flex;
+    gap: var(--space-3);
+}
+.search-box .form-control {
+    flex-grow: 1;
+}
+
+.profile-avatar {
+    width: 64px;
+    height: 64px;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: var(--radius-pill);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+/* Messages UI */
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    height: 500px;
+    background: var(--bg);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    overflow: hidden;
+}
+.chat-messages {
+    flex-grow: 1;
+    padding: var(--space-6);
+    overflow-y: auto;
+}
+.chat-bubble {
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-lg);
+    max-width: 75%;
+    margin-bottom: var(--space-4);
+    box-shadow: var(--shadow-sm);
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+.chat-bubble.me {
+    background: var(--primary);
+    color: white;
+    margin-left: auto;
+    border-bottom-right-radius: 4px;
+}
+.chat-bubble.them {
+    background: var(--surface);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    margin-right: auto;
+    border-bottom-left-radius: 4px;
+}
+.chat-bubble small {
+    display: block;
+    font-size: 0.75rem;
+    opacity: 0.8;
+    margin-bottom: 2px;
+}
+.chat-input-area {
+    padding: var(--space-4);
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+}
+
+/* Responsive & Mobile Layout */
+@media (max-width: 768px) {
+    /* Navbar */
+    nav { padding: 0 var(--space-4); }
+    .menu-toggle { display: block; }
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        flex-direction: column;
+        padding: var(--space-4) 0;
+        box-shadow: var(--shadow-md);
+        border-bottom: 1px solid var(--border);
+        gap: 0;
+    }
+    .nav-links.active { display: flex; }
+    .nav-links a { 
+        width: 100%; 
+        padding: var(--space-3) var(--space-4); 
+        border-bottom: 1px solid var(--border); 
+    }
+    .nav-links a.active::after { display: none; }
+    .nav-links a:last-child { border-bottom: none; }
+    
+    /* Layout */
+    .container { padding: var(--space-4); }
+    
+    /* Headers */
+    h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.5rem; }
+    .page-header { margin-bottom: var(--space-6); }
+    .page-header.space-between { 
+        flex-direction: column; 
+        align-items: flex-start; 
+        gap: var(--space-4); 
+    }
+    
+    /* Forms */
+    .search-box { flex-direction: column; }
+    .search-box .btn { width: 100%; }
+    
+    .mobile-notification-dot {
+        display: block !important;
+        position: absolute;
+        top: 20px;
+        right: 45px;
+    }
+
+    /* Stack layout specifically for major structural blocks */
+    .stack-mobile {
+        flex-direction: column !important;
+    }
+    
+    .stack-mobile > .btn {
+        width: 100%;
+        text-align: center;
+        margin-top: var(--space-2);
+    }
+    
+    /* Profile Grid */
+    .profile-grid {
+        grid-template-columns: 1fr !important;
+    }
+    
+    /* Chat & Messages */
+    .chat-wrapper { flex-direction: column; }
+    .chat-container { height: 400px; }
+    
+    /* Exchanges */
+    .exchange-roles {
+        flex-direction: column;
+    }
+}
+
+/* Extra small devices */
+@media (max-width: 480px) {
+    .chat-bubble { max-width: 90%; }
+    .profile-avatar { width: 40px; height: 40px; font-size: 1rem; }
+}
+
+/* ============================================================
+   SkillSync — Obsidian & Lime visual enhancement layer
+   Additive utilities only. Existing class names/HTML/JS remain valid.
+   ============================================================ */
+
+.mono,
+.system-status,
+.system-status-tag,
+.technical-label,
+.meta,
+.metadata {
+    font-family: 'JetBrains Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+}
+
+.glass,
+.glass-card,
+.glass-floating-card {
+    background: var(--glass-bg);
+    border: var(--glass-border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: var(--shadow-md);
+}
+
+.neon-pulse,
+.btn-primary,
+.primary-action {
+    background: #CCFF00;
+    color: #000000;
+    box-shadow: 0 0 30px rgba(204, 255, 0, 0.30);
+}
+
+.neon-pulse:hover,
+.btn-primary:hover,
+.primary-action:hover {
+    background: #CCFF00;
+    color: #000000;
+    transform: scale(1.05);
+}
+
+.system-status,
+.system-status-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 10px;
+}
+
+.system-status::before,
+.system-status-tag::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    flex: 0 0 6px;
+    border-radius: 50%;
+    background: #CCFF00;
+    box-shadow: 0 0 10px rgba(204, 255, 0, 0.65);
+    animation: skillsync-pulse 2s infinite;
+}
+
+.glow-sphere {
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(204, 255, 0, 0.18) 0%, rgba(16, 185, 129, 0.08) 35%, transparent 70%);
+    filter: blur(60px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.grid-bg {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 60px 60px;
+}
+
+.noise-overlay {
+    position: relative;
+}
+
+.noise-overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.15;
+    border-radius: inherit;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");
+}
+
+.float-anim {
+    animation: skillsync-float 6s ease-in-out infinite;
+}
+
+.skill-tag,
+.badge {
+    transition: border-color var(--transition), background var(--transition), color var(--transition);
+}
+
+.skill-tag:hover {
+    border-color: rgba(204, 255, 0, 0.40);
+    background: rgba(204, 255, 0, 0.06);
+}
+
+.profile-avatar {
+    background: rgba(204, 255, 0, 0.10);
+    color: #CCFF00;
+    border: 1px solid rgba(204, 255, 0, 0.25);
+}
+
+.chat-container {
+    background: rgba(255, 255, 255, 0.02);
+    border-color: var(--border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.chat-bubble.me {
+    background: #CCFF00;
+    color: #000000;
+}
+
+.chat-bubble.them {
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-main);
+    border-color: var(--border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.chat-input-area {
+    background: rgba(12, 12, 12, 0.82);
+    border-top-color: var(--border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+@keyframes skillsync-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes skillsync-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.55; transform: scale(0.85); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Mobile: retain existing application behavior; only adapt visual scale. */
+@media (max-width: 768px) {
+    .container {
+        padding: var(--space-4);
+    }
+
+    .card {
+        border-radius: var(--radius-md);
+    }
+
+    h1, h2, h3 {
+        letter-spacing: -0.03em;
+    }
+}
+
+
+/* ============================================================
+   SkillSync — Targeted Announcement Readability Fix
+   Visual-only. No layout, JavaScript, data, or announcement
+   behavior is changed.
+   ============================================================ */
+
+/* Keep the announcement surface dark enough for readable text. */
+.announcement,
+.announcement-card,
+.announcement-banner,
+.announcement-box,
+.announcement-content {
+    color: #EBEBEB;
+}
+
+/* Announcement heading/label: lime accent with strong contrast. */
+.announcement h1,
+.announcement h2,
+.announcement h3,
+.announcement h4,
+.announcement-title,
+.announcement-heading {
+    color: #CCFF00 !important;
+    opacity: 1 !important;
+}
+
+/* Announcement body/message: bright white instead of muted white. */
+.announcement p,
+.announcement-text,
+.announcement-message,
+.announcement-body,
+.announcement-content p,
+.announcement-content span,
+.announcement-content div {
+    color: #EBEBEB !important;
+    opacity: 1 !important;
+}
+
+/* If the announcement uses a generic muted-text utility,
+   override it only inside the announcement component. */
+.announcement .text-muted,
+.announcement .text-secondary,
+.announcement [class*="muted"],
+.announcement [class*="secondary"] {
+    color: rgba(235, 235, 235, 0.82) !important;
+    opacity: 1 !important;
+}
+
+/* Announcement links remain clearly visible. */
+.announcement a {
+    color: #CCFF00 !important;
+    opacity: 1 !important;
+}
+
+/* Strong glass surface for announcements — avoids the washed-out
+   white panel visible in the current screenshot. */
+.announcement,
+.announcement-card,
+.announcement-banner,
+.announcement-box {
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(204, 255, 0, 0.22);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+/* Prevent inherited low-opacity text from making the message disappear. */
+.announcement *,
+.announcement-card *,
+.announcement-banner *,
+.announcement-box * {
+    text-shadow: none;
+}
+
+/* Preserve normal readability on small screens. */
+@media (max-width: 768px) {
+    .announcement p,
+    .announcement-text,
+    .announcement-message,
+    .announcement-body {
+        color: #EBEBEB !important;
+        opacity: 1 !important;
+    }
+}
+
+
+/* ============================================================
+   SkillSync — GLOBAL VISIBILITY / CONTRAST SAFETY LAYER
+   Targeted visual fix.
+   Purpose: prevent text, controls, dropdowns and glass surfaces
+   from becoming washed-out, blurry or unreadable.
+   No JS, database, routes or application logic is changed.
+   ============================================================ */
+
+/* ---------- Global text contrast ---------- */
+body {
+    color: #EBEBEB;
+    background-color: #000000;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: #EBEBEB;
+    opacity: 1;
+}
+
+p {
+    color: rgba(235, 235, 235, 0.82);
+    opacity: 1;
+}
+
+small {
+    color: rgba(235, 235, 235, 0.68);
+    opacity: 1;
+}
+
+/* Do not allow common opacity utilities to make important UI vanish. */
+.text-muted {
+    color: rgba(235, 235, 235, 0.62) !important;
+    opacity: 1 !important;
+}
+
+/* ---------- Forms / controls ---------- */
+input,
+textarea,
+select,
+.form-control {
+    color: #EBEBEB !important;
+    background-color: rgba(12, 12, 12, 0.96) !important;
+    border-color: rgba(255, 255, 255, 0.18);
+    opacity: 1 !important;
+    -webkit-text-fill-color: #EBEBEB !important;
+    color-scheme: dark;
+}
+
+input::placeholder,
+textarea::placeholder,
+.form-control::placeholder {
+    color: rgba(235, 235, 235, 0.58) !important;
+    opacity: 1 !important;
+    -webkit-text-fill-color: rgba(235, 235, 235, 0.58) !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus,
+.form-control:focus {
+    color: #FFFFFF !important;
+    background-color: rgba(12, 12, 12, 0.98) !important;
+    border-color: rgba(204, 255, 0, 0.70) !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+
+/* ---------- Native select / dropdown visibility ----------
+   The browser/OS owns the opened popup, but these rules provide
+   the strongest cross-browser styling possible. ---------- */
+select,
+select.form-control {
+    appearance: auto;
+    -webkit-appearance: auto;
+    color: #EBEBEB !important;
+    background-color: #0C0C0C !important;
+    -webkit-text-fill-color: #EBEBEB !important;
+    color-scheme: dark;
+    text-shadow: none !important;
+}
+
+select option,
+select optgroup,
+select.form-control option,
+.form-control option {
+    background-color: #0C0C0C !important;
+    color: #EBEBEB !important;
+    -webkit-text-fill-color: #EBEBEB !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+}
+
+select option:checked,
+select option[selected],
+select.form-control option:checked {
+    background-color: #CCFF00 !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+select option:hover,
+select.form-control option:hover {
+    background-color: #1A1A1A !important;
+    color: #CCFF00 !important;
+    -webkit-text-fill-color: #CCFF00 !important;
+}
+
+/* ---------- Timezone preference specifically ---------- */
+.timezone,
+.timezone-select,
+.timezone-selector,
+.timezone-preference,
+.timezone-control,
+#timezone,
+#timezone-select,
+#timezonePreference,
+select[name="timezone"],
+select[name="timezone_preference"] {
+    color: #FFFFFF !important;
+    background: #0C0C0C !important;
+    border: 1px solid rgba(204, 255, 0, 0.65) !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    opacity: 1 !important;
+    color-scheme: dark;
+}
+
+.timezone option,
+.timezone-select option,
+.timezone-selector option,
+.timezone-preference option,
+.timezone-control option,
+#timezone option,
+#timezone-select option,
+#timezonePreference option,
+select[name="timezone"] option,
+select[name="timezone_preference"] option {
+    color: #FFFFFF !important;
+    background-color: #0C0C0C !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    opacity: 1 !important;
+}
+
+.timezone option:checked,
+.timezone-select option:checked,
+.timezone-selector option:checked,
+.timezone-preference option:checked,
+.timezone-control option:checked,
+#timezone option:checked,
+#timezone-select option:checked,
+#timezonePreference option:checked,
+select[name="timezone"] option:checked,
+select[name="timezone_preference"] option:checked {
+    color: #000000 !important;
+    background-color: #CCFF00 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+/* ---------- Dropdown/menu surfaces ---------- */
+.dropdown,
+.dropdown-menu,
+.menu,
+.menu-list,
+.popover,
+[role="menu"],
+[role="listbox"],
+[role="option"] {
+    opacity: 1;
+}
+
+.dropdown-menu,
+.menu-list,
+.popover,
+[role="menu"],
+[role="listbox"] {
+    color: #EBEBEB !important;
+    background-color: #0C0C0C !important;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: var(--shadow-lg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.dropdown-menu *,
+.menu-list *,
+.popover *,
+[role="menu"] *,
+[role="listbox"] * {
+    color: #EBEBEB !important;
+    opacity: 1 !important;
+}
+
+[role="option"]:hover,
+[role="option"][aria-selected="true"],
+[role="menuitem"]:hover {
+    color: #CCFF00 !important;
+    background-color: rgba(204, 255, 0, 0.10) !important;
+}
+
+/* ---------- Glass surfaces ----------
+   Keep the glass effect, but never let the surface itself become
+   so transparent that text loses contrast. ---------- */
+.glass,
+.glass-card,
+.glass-floating-card,
+.card {
+    background: rgba(255, 255, 255, 0.045);
+    border-color: rgba(255, 255, 255, 0.13);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+/* ---------- Announcement readability ---------- */
+.announcement,
+.announcement-card,
+.announcement-banner,
+.announcement-box,
+.announcement-content {
+    color: #EBEBEB !important;
+    background: rgba(255, 255, 255, 0.045);
+    border-color: rgba(204, 255, 0, 0.28);
+    opacity: 1 !important;
+}
+
+.announcement h1,
+.announcement h2,
+.announcement h3,
+.announcement h4,
+.announcement-title,
+.announcement-heading {
+    color: #CCFF00 !important;
+    opacity: 1 !important;
+}
+
+.announcement p,
+.announcement-text,
+.announcement-message,
+.announcement-body,
+.announcement-content p,
+.announcement-content span {
+    color: #EBEBEB !important;
+    opacity: 1 !important;
+}
+
+/* ---------- Links / navigation ---------- */
+a {
+    opacity: 1;
+}
+
+nav a,
+.nav-links a {
+    color: rgba(235, 235, 235, 0.82);
+    opacity: 1;
+}
+
+nav a:hover,
+.nav-links a:hover,
+.nav-links a.active {
+    color: #CCFF00 !important;
+}
+
+/* ---------- Disabled controls ----------
+   Still visibly disabled, but not effectively invisible. ---------- */
+button:disabled,
+input:disabled,
+textarea:disabled,
+select:disabled,
+.form-control:disabled {
+    opacity: 0.60 !important;
+    color: rgba(235, 235, 235, 0.60) !important;
+    -webkit-text-fill-color: rgba(235, 235, 235, 0.60) !important;
+}
+
+/* ---------- Icons ---------- */
+svg,
+.icon {
+    opacity: 1;
+}
+
+/* ---------- Avoid accidental blur on content ----------
+   Blur belongs on glass backgrounds, never on text/content. ---------- */
+body *,
+button,
+input,
+textarea,
+select,
+label,
+a,
+p,
+h1, h2, h3, h4, h5, h6 {
+    text-shadow: none;
+}
+
+/* ---------- Accessibility / reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* ============================================================
+   FINAL READABILITY OVERRIDE
+   Targets announcement/notice elements even when the existing
+   HTML uses a different announcement class naming convention.
+   Uses !important only for visual contrast so existing layout and
+   functionality are not affected.
+   ============================================================ */
+
+/* Announcement containers */
+[class*="announcement" i],
+[id*="announcement" i],
+[class*="notice" i],
+[id*="notice" i] {
+    color: #EBEBEB !important;
+    background-color: #0C0C0C !important;
+    border-color: rgba(204, 255, 0, 0.35) !important;
+    opacity: 1 !important;
+    -webkit-text-fill-color: #EBEBEB !important;
+}
+
+/* Everything inside an announcement/notice must remain readable.
+   This is intentionally explicit because inherited muted/opacity
+   rules were causing the text to disappear. */
+[class*="announcement" i] *,
+[id*="announcement" i] *,
+[class*="notice" i] *,
+[id*="notice" i] * {
+    color: #EBEBEB !important;
+    opacity: 1 !important;
+    -webkit-text-fill-color: #EBEBEB !important;
+    text-shadow: none !important;
+}
+
+/* Announcement headings/labels */
+[class*="announcement" i] h1,
+[class*="announcement" i] h2,
+[class*="announcement" i] h3,
+[class*="announcement" i] h4,
+[class*="announcement" i] strong,
+[class*="announcement" i] b,
+[class*="notice" i] h1,
+[class*="notice" i] h2,
+[class*="notice" i] h3,
+[class*="notice" i] h4,
+[class*="notice" i] strong,
+[class*="notice" i] b {
+    color: #CCFF00 !important;
+    opacity: 1 !important;
+    -webkit-text-fill-color: #CCFF00 !important;
+}
+
+/* Announcement body text */
+[class*="announcement" i] p,
+[class*="announcement" i] span,
+[class*="announcement" i] div,
+[class*="announcement" i] small,
+[class*="notice" i] p,
+[class*="notice" i] span,
+[class*="notice" i] div,
+[class*="notice" i] small {
+    color: #EBEBEB !important;
+    opacity: 1 !important;
+    -webkit-text-fill-color: #EBEBEB !important;
+}
+
+/* If the announcement uses a light/white utility class, override
+   it only within the announcement/notice scope. */
+[class*="announcement" i] .bg-white,
+[class*="announcement" i] .bg-light,
+[class*="announcement" i] [class*="white"],
+[class*="notice" i] .bg-white,
+[class*="notice" i] .bg-light,
+[class*="notice" i] [class*="white"] {
+    background-color: #0C0C0C !important;
+    color: #EBEBEB !important;
+}
+
+/* Common Tailwind-style muted text classes inside announcements */
+[class*="announcement" i] .text-gray-400,
+[class*="announcement" i] .text-gray-500,
+[class*="announcement" i] .text-gray-600,
+[class*="announcement" i] .text-gray-700,
+[class*="notice" i] .text-gray-400,
+[class*="notice" i] .text-gray-500,
+[class*="notice" i] .text-gray-600,
+[class*="notice" i] .text-gray-700 {
+    color: #EBEBEB !important;
+    opacity: 1 !important;
+}
+
+/* ---------- Generic light-surface protection ----------
+   Only elements explicitly using common light surface classes
+   are darkened. This avoids changing arbitrary layout elements. */
+.bg-white,
+.background-white,
+.surface-white,
+.light-surface {
+    color: #EBEBEB !important;
+}
+
+/* Any native select that is part of a preference/settings panel */
+.settings select,
+.preferences select,
+.profile-settings select,
+.form-group select {
+    color: #FFFFFF !important;
+    background-color: #0C0C0C !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    color-scheme: dark;
+}
+
+.settings select option,
+.preferences select option,
+.profile-settings select option,
+.form-group select option {
+    color: #FFFFFF !important;
+    background-color: #0C0C0C !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+
+/* ============================================================
+   END FINAL READABILITY OVERRIDE
+   ============================================================ */
